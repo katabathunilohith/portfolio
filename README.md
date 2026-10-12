@@ -20,7 +20,7 @@ Upload the folder as-is to any static host. On **Vercel** or **Netlify**, drag t
 
 | What | Where |
 | --- | --- |
-| Project cards (titles, tags, links) | `index.html`, `<section class="work">`. Knit, Omegle and File Comparator link to their repos. IEEE P3382, Prime Video, Instagram, X, Job Allocation and Tally have no public repo yet, so they link to your profile. Paste each repo URL into that card's `href` once it's published. |
+| Project cards (titles, tags, links) | `index.html`, `<section class="work">`. Knit, VaultWise, PayVerify, Omegle, File Comparator and this portfolio link to their repos. IEEE P3382, Prime Video, Instagram, X, Job Allocation and Tally have no public repo yet, so they link to your profile. Paste each repo URL into that card's `href` once it's published. |
 | Skill deck cards | `index.html`, `<section class="deck">`. The text under the deck comes from each card's `data-detail`. |
 | Milestone carousel | `index.html`, `<section class="beyond">`. Each card's caption comes from its `data-meta`, `data-title` and `data-desc`. Add `data-link` to show a link under the caption. It reads "VIEW REPO" unless you set `data-link-label`. |
 | Contact links (email, GitHub, LinkedIn, résumé) | `index.html`, `<section class="contact">` |
