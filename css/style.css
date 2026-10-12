@@ -562,15 +562,6 @@ ol, ul { list-style: none; }
 }
 .pv__title { position: absolute; left: 7cqw; bottom: 7.5cqw; font-family: var(--f-display); font-size: 12cqw; line-height: 0.84; }
 
-/* This portfolio — a miniature of the hero */
-.poster--folio { background: #dedfd9; color: #0e0e0e; }
-.fo__nav { position: absolute; top: 6cqh; left: 3.5cqw; right: 3.5cqw; z-index: 4; display: flex; justify-content: space-between; font-size: max(6px, 0.7cqw); font-weight: 700; letter-spacing: 0.24em; }
-.fo__word { position: absolute; left: 0; right: 0; top: 44cqh; transform: translateY(-50%); text-align: center; font-family: var(--f-display); font-size: 19.5cqw; line-height: 0.8; white-space: nowrap; }
-.fo__person { position: absolute; z-index: 2; top: 20cqh; height: 118cqh; width: auto; left: 50%; transform: translateX(-50%); }
-.fo__cap { position: absolute; left: 3.5cqw; top: 57cqh; z-index: 3; color: #fff; mix-blend-mode: difference; font-weight: 300; font-size: max(8px, 1.5cqw); line-height: 1.05; }
-.fo__cap span { display: block; margin-bottom: 0.8cqw; font-family: var(--f-mono); font-weight: 600; font-size: max(6px, 0.65cqw); letter-spacing: 0.2em; }
-.fo__meta { position: absolute; left: 3.5cqw; right: 3.5cqw; bottom: 6cqh; z-index: 3; display: flex; justify-content: space-between; color: #fff; mix-blend-mode: difference; font-family: var(--f-mono); font-size: max(6px, 0.75cqw); letter-spacing: 0.16em; }
-
 @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
 
 /* =========================================================
