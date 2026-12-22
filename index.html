@@ -47,10 +47,11 @@
       <a href="#disciplines" class="nav__link roll h-item" data-section="disciplines"><span class="roll__inner" data-text="SKILLS">SKILLS</span></a>
       <a href="#beyond" class="nav__link roll h-item" data-section="beyond"><span class="roll__inner" data-text="BEYOND CODE">BEYOND CODE</span></a>
       <a href="#about" class="nav__link roll h-item" data-section="about"><span class="roll__inner" data-text="ABOUT">ABOUT</span></a>
-      <a href="#contact" class="nav__link roll h-item" data-section="contact"><span class="roll__inner" data-text="CONTACT">CONTACT</span></a>
     </nav>
     <button class="menu-btn roll h-item" type="button" aria-expanded="false" aria-controls="menu"><span class="roll__inner" data-text="CLOSE">MENU</span></button>
   </header>
+  <!-- outside the header: its blend mode would invert the black goo -->
+  <div class="header-cta h-item"><a href="#contact" class="venom venom--sm"><span class="venom__label">CONTACT ME</span></a></div>
 
   <!-- mobile menu -->
   <div class="menu" id="menu" aria-hidden="true">
@@ -507,15 +508,6 @@
                 <span class="fart__label">241-day streak</span>
               </div>
             </article>
-            <article class="fcard" data-meta="ACHIEVEMENT — ADOBE HACKATHON 2026" data-title="Round 2 Qualifier" data-desc="Advanced to the second round of the 2026 Adobe Hackathon.">
-              <div class="fart fart--adobe">
-                <i class="ad__shape s1"></i><i class="ad__shape s2"></i>
-                <div class="fart__head"><span>HACKATHON 2026</span><span>ADOBE</span></div>
-                <span class="ad__round">ROUND</span>
-                <span class="ad__num">02</span>
-                <span class="fart__label">Qualified · Round 2</span>
-              </div>
-            </article>
             <article class="fcard" data-meta="HACKATHON — HACK WITH INDIA × DEVNOVATE" data-title="HackWithHyderabad 3.0" data-desc="Took part in an 8-hour hackathon at the Microsoft office in Hyderabad on 3 October 2026.">
               <div class="fart fart--hyd">
                 <div class="fart__head"><span>HACKWITHHYDERABAD</span><span>3.0</span></div>
@@ -568,7 +560,7 @@
           </div>
           <div class="pager">
             <div class="pager__dashes" id="flowDashes"></div>
-            <span class="micro pager__count"><b id="flowIndex">01</b> / <span id="flowTotal">05</span></span>
+            <span class="micro pager__count"><b id="flowIndex">01</b> / <span id="flowTotal">04</span></span>
           </div>
         </div>
       </div>
@@ -597,6 +589,8 @@
               <li><span class="edu__when">2025 — 2029</span><span class="edu__what"><b>SRM University-AP</b> B.Tech. in Computer Science and Engineering, Product Engineering with AI. Dean’s List, Semester 1.</span></li>
             </ul>
           </div>
+
+          <div class="about__cta" data-fade><a class="venom" href="assets/Lohith_Katabathuni_Resume.pdf?v=2026-12-23" target="_blank" rel="noopener"><span class="venom__label">VIEW RÉSUMÉ</span></a></div>
         </div>
 
         <figure class="portrait">
@@ -619,11 +613,14 @@
           <span class="micro contact__status" data-fade><i class="pulse"></i>OPEN TO INTERNSHIPS<i class="contact__status-line"></i></span>
         </div>
 
+        <div class="contact__lead">
         <h2 class="contact__title" id="contact-title" data-lines>
           <span class="line"><span>LET’S</span></span>
           <span class="line"><span>BUILD</span></span>
           <span class="line ghost"><span>SOMETHING.</span></span>
         </h2>
+        <div class="contact__cta" data-fade><a class="venom venom--lg" href="mailto:katabathuni.lohith@gmail.com"><span class="venom__label">EMAIL ME</span></a></div>
+        </div>
 
         <div class="contact__grid">
           <a class="clink" href="mailto:katabathuni.lohith@gmail.com" data-fade>
@@ -644,7 +641,7 @@
             <span class="clink__value">in/lohith-katabathuni</span>
             <span class="clink__arrow" aria-hidden="true">↗</span>
           </a>
-          <a class="clink" href="assets/Lohith_Katabathuni_Resume.pdf?v=2026-12-22" target="_blank" rel="noopener" data-fade>
+          <a class="clink" href="assets/Lohith_Katabathuni_Resume.pdf?v=2026-12-23" target="_blank" rel="noopener" data-fade>
             <span class="micro">CURRICULUM VITAE</span>
             <span class="clink__title">RÉSUMÉ</span>
             <span class="clink__value">Download PDF</span>
@@ -666,6 +663,7 @@
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js"></script>
   <script src="js/glitch.js"></script>
   <script src="js/visuals.js"></script>
+  <script src="js/venom.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

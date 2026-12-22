@@ -33,6 +33,7 @@ Upload the folder as-is to any static host. On **Vercel** or **Netlify**, drag t
 
 - `js/main.js` handles smooth scroll (Lenis) and the GSAP ScrollTrigger scenes: the loader, the pinned hero, the horizontal experience timeline, the reveals, the card fan and the coverflow. The timeline stacks vertically on phones, short windows and with reduced motion.
 - `js/glitch.js` draws the giant "PORTFOLIO" in WebGL and tears it into slices along the cursor trail.
+- `js/venom.js` draws the liquid black effect on the attention buttons (header, About, Contact). Add `class="venom"` to a link, with a `.venom__label` inside, to give it the same effect.
 - `js/visuals.js` draws the procedural artwork, such as the MRI slice and the problem-solving streak grid.
 - `assets/img/` holds your photo, cut out on-device with macOS Vision, as a silhouette, a black-and-white version and a red studio portrait.
 
