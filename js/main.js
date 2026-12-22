@@ -85,7 +85,6 @@
       fonts ? fonts.load('400 100px "Anton"') : Promise.resolve(),
       fonts ? fonts.load('300 40px "Inter Tight"') : Promise.resolve(),
       fonts ? fonts.load('500 10px "JetBrains Mono"') : Promise.resolve(),
-      fonts ? fonts.load('400 40px "Grand Hotel"') : Promise.resolve(),
       loadImage('assets/img/hero-silhouette.webp'),
       loadImage('assets/img/hero-mono.webp')
     ];
@@ -148,6 +147,7 @@
       defaults: { ease: 'none' },
       scrollTrigger: {
         trigger: '.hero',
+        refreshPriority: 2, // measured before the timeline below it
         start: 'top top',
         end: function () { return '+=' + Math.round(window.innerHeight * (window.innerWidth / window.innerHeight <= 0.8 ? 1.8 : 2.3)); },
         pin: true,
@@ -253,6 +253,38 @@
   }
 
   /* =======================================================
+     Experience (horizontal timeline, wide screens only)
+     ======================================================= */
+  function experience(pins, slot) {
+    var sec = $('.xp'), pin = $('.xp__pin'), track = $('.xp__track');
+    var ghosts = $$('.xp__ghosts span'), bar = $('#xpBar');
+    gsap.matchMedia().add('(min-width: 821px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)', function () {
+      var dist = function () { return Math.max(1, track.scrollWidth - window.innerWidth); };
+      var tl = gsap.timeline({
+        defaults: { ease: 'none', duration: 1 },
+        scrollTrigger: {
+          trigger: sec, start: 'top top', end: function () { return '+=' + dist(); },
+          pin: pin, scrub: 0.6, anticipatePin: 1, invalidateOnRefresh: true,
+          refreshPriority: 1 // its pin pushes every later section, so measure it first
+        }
+      });
+      tl.to(track, { x: function () { return -dist(); } }, 0)
+        .fromTo(ghosts[0], { x: 0 }, { x: function () { return -window.innerWidth * 0.45; } }, 0)
+        .fromTo(ghosts[1], { x: function () { return -window.innerWidth * 0.55; } }, { x: 0 }, 0)
+        .fromTo(bar, { scaleX: 0 }, { scaleX: 1 }, 0);
+      var st = pins[slot] = tl.scrollTrigger;
+
+      // a link reached by keyboard may sit off-screen: bring its panel into view
+      var onFocus = function (e) {
+        var p = e.target.closest('.xp__panel');
+        if (p && e.target.matches(':focus-visible')) scrollToTarget(st.start + Math.min(dist(), Math.max(0, p.offsetLeft - 40)), { duration: 0.9 });
+      };
+      track.addEventListener('focusin', onFocus);
+      return function () { pins[slot] = null; track.removeEventListener('focusin', onFocus); };
+    });
+  }
+
+  /* =======================================================
      Work
      ======================================================= */
   function projects() {
@@ -293,24 +325,6 @@
           scrollTrigger: { trigger: p.parentElement, start: 'top bottom', end: 'bottom top', scrub: true }
         });
       });
-    }
-
-    // tally counter ticks while hovered
-    var digits = $('[data-tally]');
-    if (digits) {
-      var media = digits.closest('.project__media');
-      var plus = $('.tally__key--plus');
-      var n = 42, iv = null;
-      media.addEventListener('pointerenter', function () {
-        clearInterval(iv);
-        iv = setInterval(function () {
-          n = (n + 1) % 10000;
-          digits.textContent = String(n).padStart(4, '0');
-          plus.classList.add('is-press');
-          setTimeout(function () { plus.classList.remove('is-press'); }, 90);
-        }, 170);
-      });
-      media.addEventListener('pointerleave', function () { clearInterval(iv); });
     }
   }
 
@@ -652,6 +666,7 @@
       var y;
       if (place.pin != null) {
         var st = pins[place.pin];
+        if (!st) return;
         y = st.start + place.p * (st.end - st.start);
       } else {
         var r = sections[place.sec].getBoundingClientRect();
@@ -671,12 +686,12 @@
     var setActive = function (id) {
       links.forEach(function (l) { l.classList.toggle('is-active', l.getAttribute('data-section') === id); });
     };
-    ['work', 'disciplines', 'beyond', 'about', 'contact'].forEach(function (id) {
-      ScrollTrigger.create({
+    var spans = ['experience', 'work', 'disciplines', 'beyond', 'about', 'contact'].map(function (id) {
+      return ScrollTrigger.create({
         trigger: '#' + id, start: 'top 50%', end: 'bottom 50%',
         onToggle: function (self) {
           if (self.isActive) setActive(id);
-          else if (id === 'work' && self.direction < 0) setActive(null);
+          else if (window.scrollY < spans[0].start) setActive(null);
         }
       });
     });
@@ -750,13 +765,14 @@
     if (window.Visuals) window.Visuals.drawAll();
 
     // create scroll scenes in document order (pins push later triggers)
-    var heroST = heroScroll();
+    var pins = [heroScroll()];
+    experience(pins, 1);
     reveals($('.work'));
     projects();
     reveals($('.deck'));
     deck();
     reveals($('.beyond'));
-    var beyondST = beyond();
+    pins[2] = beyond();
     reveals($('.about'));
     about();
     reveals($('.contact'));
@@ -767,7 +783,7 @@
     ScrollTrigger.sort();
     ScrollTrigger.refresh();
     toTop();
-    keepPlace([heroST, beyondST]);
+    keepPlace(pins);
     intro();
 
     window.addEventListener('load', function () { ScrollTrigger.refresh(); });

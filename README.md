@@ -20,7 +20,8 @@ Upload the folder as-is to any static host. On **Vercel** or **Netlify**, drag t
 
 | What | Where |
 | --- | --- |
-| Project cards (titles, tags, links) | `index.html`, `<section class="work">`. Knit, VaultWise, PayVerify, Omegle and File Comparator link to their repos. IEEE P3382, Prime Video, Instagram, X, Job Allocation and Tally have no public repo yet, so they link to your profile. Paste each repo URL into that card's `href` once it's published. |
+| Experience timeline (IEEE P3382, Field Service Copilot, Knit) | `index.html`, `<section class="xp">`. Each entry is one `.xp__panel`: title, summary, three facts and its links. |
+| Project cards (Boli Saathi, VaultWise, PayVerify) | `index.html`, `<section class="work">`. Each card links to its repo, and the `.project__proof` line links to the tests or evaluation behind it. |
 | Skill deck cards | `index.html`, `<section class="deck">`. The text under the deck comes from each card's `data-detail`. |
 | Milestone carousel | `index.html`, `<section class="beyond">`. Each card's caption comes from its `data-meta`, `data-title` and `data-desc`. Add `data-link` to show a link under the caption. It reads "VIEW REPO" unless you set `data-link-label`. |
 | Contact links (email, GitHub, LinkedIn, résumé) | `index.html`, `<section class="contact">` |
@@ -30,9 +31,9 @@ Upload the folder as-is to any static host. On **Vercel** or **Netlify**, drag t
 
 ## How it's built
 
-- `js/main.js` handles smooth scroll (Lenis) and the GSAP ScrollTrigger scenes: the loader, the pinned hero, the reveals, the card fan and the coverflow.
+- `js/main.js` handles smooth scroll (Lenis) and the GSAP ScrollTrigger scenes: the loader, the pinned hero, the horizontal experience timeline, the reveals, the card fan and the coverflow. The timeline stacks vertically on phones, short windows and with reduced motion.
 - `js/glitch.js` draws the giant "PORTFOLIO" in WebGL and tears it into slices along the cursor trail.
-- `js/visuals.js` draws the procedural artwork: the black hole, the MRI slice, and the charts.
+- `js/visuals.js` draws the procedural artwork, such as the MRI slice and the problem-solving streak grid.
 - `assets/img/` holds your photo, cut out on-device with macOS Vision, as a silhouette, a black-and-white version and a red studio portrait.
 
-Libraries load from jsDelivr: GSAP 3.13, ScrollTrigger and Lenis 1.3. Fonts come from Google Fonts: Anton, Inter Tight, JetBrains Mono and Grand Hotel.
+Libraries load from jsDelivr: GSAP 3.13, ScrollTrigger and Lenis 1.3. Fonts come from Google Fonts: Anton, Inter Tight and JetBrains Mono.
